@@ -37,3 +37,6 @@ coverage/
 # Build
 dist/
 build/
+
+# Uploaded media files
+uploads/

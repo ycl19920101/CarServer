@@ -5,6 +5,7 @@ const commentController = require('../controllers/commentController');
 const likeController = require('../controllers/likeController');
 const mediaController = require('../controllers/mediaController');
 const { authenticateToken, optionalAuth, rateLimit } = require('../middleware/authMiddleware');
+const { uploadSingleImage, uploadMultipleImages, uploadVideo } = require('../middleware/uploadMiddleware');
 
 // Apply rate limiting to all community routes
 router.use(rateLimit(200, 15 * 60 * 1000)); // 200 requests per 15 minutes
@@ -54,9 +55,9 @@ router.post('/like/status', optionalAuth, likeController.getLikeStatus);
 // ========== Media Upload Routes ==========
 
 // POST /api/community/upload/image - Upload image
-router.post('/upload/image', authenticateToken, mediaController.uploadImage);
+router.post('/upload/image', authenticateToken, uploadSingleImage, mediaController.uploadImage);
 
 // POST /api/community/upload/video - Upload video
-router.post('/upload/video', authenticateToken, mediaController.uploadVideo);
+router.post('/upload/video', authenticateToken, uploadVideo, mediaController.uploadVideo);
 
 module.exports = router;

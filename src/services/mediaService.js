@@ -130,7 +130,7 @@ class MediaService {
    */
   static getPathUrl(filePath) {
     // Get relative path from uploads directory
-    const uploadsDir = path.join(__dirname, '../uploads');
+    const uploadsDir = path.join(__dirname, '../../uploads');
     const relativePath = path.relative(uploadsDir, filePath);
     return `/uploads/${relativePath.split(path.sep).join('/')}`;
   }

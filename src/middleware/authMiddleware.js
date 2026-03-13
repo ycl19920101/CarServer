@@ -20,7 +20,12 @@ function authenticateToken(req, res, next) {
   const authHeader = req.headers['authorization'];
   const token = authHeader && authHeader.split(' ')[1]; // Bearer TOKEN
 
+  // Debug logging
+  console.log('[Auth Debug] Authorization header:', authHeader ? `${authHeader.substring(0, 20)}...` : 'undefined');
+  console.log('[Auth Debug] Token present:', !!token);
+
   if (!token) {
+    console.log('[Auth Debug] No token provided');
     return res.status(401).json({
       success: false,
       message: 'Access token required',
@@ -33,9 +38,11 @@ function authenticateToken(req, res, next) {
 
   try {
     const decoded = verifyAccessToken(token);
+    console.log('[Auth Debug] Token decoded successfully, user_id:', decoded.user_id);
     req.user = decoded;
     next();
   } catch (error) {
+    console.log('[Auth Debug] Token verification failed:', error.name, error.message);
     if (error.name === 'TokenExpiredError') {
       return res.status(401).json({
         success: false,
